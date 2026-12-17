@@ -1,9 +1,291 @@
-.wrapper {
-  margin-inline: auto;
-  max-width: 80rem;
-  padding-inline: 2.5rem;
+/* =================================
+   1. 기본 설정
+================================= */
+
+* {
+  box-sizing: border-box;
 }
 
-.flow > *:has(+ *) {
-  margin-block-start: 1em;
+body {
+  margin: 0;
+  padding: 2vw;
+
+  background: #121212;
+  color: white;
+
+  font-family: Arial, sans-serif;
+}
+
+/* =================================
+   2. 포스터 전체 Grid
+================================= */
+
+.poster {
+  width: 100%;
+  max-width: 90rem;
+  min-height: 90vh;
+
+  margin: auto;
+  padding: 3vw;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+
+  grid-template-areas:
+    "top top"
+    "title visual"
+    "bottom bottom";
+
+  gap: 2rem;
+
+  background: #121212;
+}
+
+/* =================================
+   3. 상단 정보
+================================= */
+
+.top {
+  grid-area: top;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid white;
+}
+
+.top p {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* =================================
+   4. 메인 제목
+================================= */
+
+.title {
+  grid-area: title;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.title h1 {
+  margin: 0;
+
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -3px;
+}
+
+.title p {
+  margin-top: 20px;
+
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* =================================
+   5. 스마트폰 영역
+================================= */
+
+.visual {
+  grid-area: visual;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+
+  min-height: 300px;
+}
+
+/* 스마트폰 본체 */
+
+.phone {
+  width: 230px;
+  height: 120px;
+
+  background: #242424;
+  border: 2px solid white;
+  border-radius: 20px;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* 데스크탑: 가로 */
+  transform: rotate(0deg);
+}
+
+/* 카메라 */
+
+.camera {
+  width: 8px;
+  height: 8px;
+
+  background: white;
+  border-radius: 50%;
+
+  position: absolute;
+
+  top: 8px;
+  left: 10px;
+}
+
+/* 스마트폰 내부 글자 */
+
+.phone-content {
+  text-align: center;
+
+  /* 본체와 반대 방향으로 회전 */
+  transform: rotate(0deg);
+}
+
+.phone-content h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.phone-content p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* 스마트폰 옆 작은 글자 */
+
+.edition {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* =================================
+   6. 하단 정보
+================================= */
+
+.bottom {
+  grid-area: bottom;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  border-top: 1px solid white;
+  padding-top: 20px;
+}
+
+.bottom h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.bottom p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+/* =================================
+   7. TABLET
+   601px ~ 900px
+================================= */
+
+@media (max-width: 900px) {
+  .poster {
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-areas:
+      "top top"
+      "title visual"
+      "bottom bottom";
+
+    gap: 1rem;
+  }
+
+  .title h1 {
+    font-size: 48px;
+  }
+
+  /* 스마트폰 45도 회전 */
+
+  .phone {
+    transform: rotate(45deg);
+  }
+
+  /* 내부 글자는 반대 방향으로 회전 */
+
+  .phone-content {
+    transform: rotate(-45deg);
+  }
+}
+
+/* =================================
+   8. MOBILE
+   600px 이하
+================================= */
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .poster {
+    min-height: 95vh;
+    padding: 15px;
+
+    grid-template-columns: 1fr;
+
+    grid-template-rows: auto auto 1fr auto;
+
+    grid-template-areas:
+      "top"
+      "title"
+      "visual"
+      "bottom";
+
+    gap: 20px;
+  }
+
+  /* 제목 크기 및 위치 */
+
+  .title h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  /* 스마트폰 세로 배치 */
+
+  .phone {
+    width: 120px;
+    height: 230px;
+
+    transform: rotate(0deg);
+  }
+
+  /* 내부 글자 회전 해제 */
+
+  .phone-content {
+    transform: rotate(0deg);
+  }
+
+  .visual {
+    min-height: 280px;
+  }
+
+  /* 하단 정보 */
+
+  .bottom h2 {
+    font-size: 20px;
+  }
 }
